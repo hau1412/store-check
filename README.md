@@ -117,6 +117,23 @@ store-check có sẵn bộ 3 skill. Bạn chỉ cần nói chuyện với Claude
 | `tu-kiem-tra` | Không có hoặc không đọc được mã nguồn | Hỏi vài câu về app rồi lập checklist: việc tự làm, câu cần hỏi người làm app, lưu ý pháp luật Việt Nam |
 | `bi-tu-choi` | App vừa bị từ chối | Tra mã hướng dẫn trong thư từ chối, chỉ cách sửa, soạn thư trả lời bằng tiếng Anh |
 
+Cài một lần, cả 3 skill có mặt. Chọn cách cài theo nơi bạn dùng Claude:
+
+| Nơi dùng | Cách cài | Hook chặn lệnh gửi duyệt |
+|---|---|---|
+| claude.ai, ứng dụng Claude Desktop (chat và Cowork) | Plugin, qua **Customize > Plugins** | Chỉ chạy trong Cowork |
+| Claude Code (terminal, IDE, tab Code của Claude Desktop) | Plugin, qua lệnh `/plugin` | Có |
+| Nơi không cài được plugin | Tải skill dạng zip | Không |
+
+### claude.ai và Claude Desktop: cài plugin (khuyên dùng)
+
+1. Bật chạy mã, vì skill cần chạy Python: mở **Settings > Capabilities**, bật **Code execution and file creation** (bản mới có thể ghi là **Create and edit files**).
+2. Mở **Customize > Plugins** (<https://claude.ai/customize/plugins>), chọn **Add > Add marketplace**, nhập `hau1412/store-check`.
+3. Cài plugin **store-check** trong marketplace vừa thêm. Bật **Sync automatically** để nhận bản mới khi dự án cập nhật.
+4. Mở cuộc trò chuyện mới. Muốn quét mã nguồn thì nén thư mục app thành tệp zip và gửi kèm.
+
+Trong chat, hook chặn lệnh gửi duyệt không chạy; trong Cowork thì có. Tài khoản Team hoặc Enterprise có thể bị quản trị viên chặn thêm marketplace; khi đó hãy nhờ quản trị viên, hoặc dùng bản zip bên dưới.
+
 ### Claude Code: cài plugin
 
 Gõ trong Claude Code:
@@ -128,13 +145,21 @@ Gõ trong Claude Code:
 
 Plugin mang theo mã nguồn store-check nên không cần `pip install`, chỉ cần Python 3.9 trở lên. Plugin cũng bật một hook: khi Claude định chạy lệnh gửi duyệt (`fastlane deliver`, `eas submit`, `xcrun altool`, `gradlew publish...`) mà kết quả quét là BỊ CHẶN, lệnh sẽ bị chặn lại kèm danh sách lỗi. Đặt biến môi trường `STORE_CHECK_SKIP=1` nếu muốn gửi bất chấp.
 
-### claude.ai và Claude Desktop: tải skill lên
+Claude Code mặc định **không** tự cập nhật marketplace bên thứ ba. Bật trong `/plugin` > **Marketplaces** > chọn `store-check` > bật tự cập nhật, hoặc cập nhật tay bằng `claude plugin update store-check@store-check` rồi chạy `/reload-plugins`.
 
-1. Tải các tệp `store-check.zip`, `tu-kiem-tra.zip`, `bi-tu-choi.zip` ở trang [Releases](https://github.com/hau1412/store-check/releases), hoặc tự đóng gói bằng `python3 scripts/build_skills.py` (ghi vào `dist/skills/`).
-2. Trong claude.ai, mở **Settings > Capabilities**, bật chạy mã (code execution), rồi tải từng tệp zip lên ở mục **Skills**.
-3. Mở cuộc trò chuyện mới. Muốn quét mã nguồn thì nén thư mục app thành zip và gửi kèm.
+### Tải skill dạng zip (khi không cài được plugin)
 
-Bản này không có hook, và mục phiên bản Xcode (`APL-001`) sẽ thành mục tự xác nhận vì không có Xcode để kiểm.
+Dùng cách này khi gói tài khoản hoặc tổ chức của bạn không cho cài plugin, hoặc khi skill trong plugin báo "Không tìm thấy gói store_check".
+
+1. Tải các tệp `store-check.zip`, `tu-kiem-tra.zip`, `bi-tu-choi.zip` ở trang [Releases](https://github.com/hau1412/store-check/releases), hoặc tự đóng gói bằng `python3 scripts/build_skills.py` (ghi vào `dist/skills/`). Đừng giải nén.
+2. Bật chạy mã như bước 1 ở phần trên.
+3. Mở **Customize > Skills**, bấm **+ > Create skill > Upload a skill**, tải lên từng tệp zip, rồi bật skill trong danh sách.
+
+Skill tải lên kiểu này không tự cập nhật. Khi có bản mới, xóa skill cũ rồi tải lên tệp zip mới.
+
+Khi chạy trên claude.ai, mục phiên bản Xcode (`APL-001`) thành mục tự xác nhận vì môi trường đó không có Xcode để kiểm.
+
+Tên các mục menu ở trên lấy theo tài liệu của Anthropic tháng 12/2026 và có thể đổi theo phiên bản ứng dụng.
 
 ### Cài thủ công (không qua plugin)
 
