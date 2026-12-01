@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "store-check"
+dynamic = ["version"]
+description = "Kiểm tra app iOS và Android trước khi gửi lên App Store và Google Play, ưu tiên quy định tại Việt Nam"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["app-store", "google-play", "compliance", "vietnam", "ios", "android"]
+dependencies = []
+
+[project.scripts]
+store-check = "store_check.cli:main"
+
+[tool.setuptools]
+packages = ["store_check"]
+
+[tool.setuptools.dynamic]
+version = { attr = "store_check.__version__" }
+
+[tool.setuptools.package-data]
+store_check = ["data/*.json"]

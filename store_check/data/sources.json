@@ -1,0 +1,17 @@
+{
+  "ghi_chu": "Các trang chính thức mà lệnh monitor tải về và so với lần chạy trước. Thêm trang của riêng bạn vào .store-check.json (khóa nguon_theo_doi).",
+  "nguon": [
+    {"id": "apple-upcoming", "nhom": "apple", "ten": "Apple: Upcoming Requirements", "url": "https://developer.apple.com/news/upcoming-requirements/"},
+    {"id": "apple-guidelines", "nhom": "apple", "ten": "Apple: App Review Guidelines", "url": "https://developer.apple.com/app-store/review/guidelines/"},
+    {"id": "apple-news", "nhom": "apple", "ten": "Apple: Developer News", "url": "https://developer.apple.com/news/"},
+    {"id": "apple-vn-game", "nhom": "vietnam", "ten": "Apple: Phát hành game tại Việt Nam", "url": "https://developer.apple.com/news/?id=06h4gf33"},
+    {"id": "google-policy-timeline", "nhom": "google", "ten": "Google Play: lịch cập nhật chính sách", "url": "https://developer.android.com/distribute/play-policies"},
+    {"id": "google-target-api", "nhom": "google", "ten": "Google Play: yêu cầu target API", "url": "https://support.google.com/googleplay/android-developer/answer/11926878"},
+    {"id": "google-billing", "nhom": "google", "ten": "Google Play: hạn dùng Play Billing Library", "url": "https://developer.android.com/google/play/billing/deprecation-faq"},
+    {"id": "google-permissions", "nhom": "google", "ten": "Google Play: quyền và API nhạy cảm", "url": "https://support.google.com/googleplay/android-developer/answer/16909972"},
+    {"id": "vn-nd147", "nhom": "vietnam", "ten": "Tin liên quan Nghị định 147/2024/NĐ-CP", "url": "https://luatvietnam.vn/bai-viet-lien-quan/147-2024-nd-cp-372523.html"},
+    {"id": "vn-pdpl", "nhom": "vietnam", "ten": "Tin liên quan Luật Bảo vệ dữ liệu cá nhân 2025", "url": "https://luatvietnam.vn/bai-viet-lien-quan/luat-91-2025-qh15-405135.html"},
+    {"id": "vn-anm", "nhom": "vietnam", "ten": "Tin liên quan Luật An ninh mạng 2025", "url": "https://luatvietnam.vn/bai-viet-lien-quan/luat-an-ninh-mang-2025-422396.html"},
+    {"id": "vn-tmdt", "nhom": "vietnam", "ten": "Bộ Công Thương: thương mại điện tử", "url": "https://moit.gov.vn/thuong-mai-dien-tu"}
+  ]
+}

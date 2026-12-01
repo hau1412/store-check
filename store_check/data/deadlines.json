@@ -1,0 +1,25 @@
+{
+  "cap_nhat": "2026-11-30",
+  "moc": [
+    {"ngay": "2024-12-25", "nen_tang": "vietnam", "tieu_de": "Nghị định 147/2024/NĐ-CP có hiệu lực: cấp phép game, xác thực số điện thoại, giới hạn giờ chơi", "quy_tac": ["VN-001", "VN-002", "VN-010"], "nguon": "https://luatvietnam.vn/bai-viet-lien-quan/147-2024-nd-cp-372523.html"},
+    {"ngay": "2026-01-01", "nen_tang": "vietnam", "tieu_de": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP có hiệu lực", "quy_tac": ["VN-004", "VN-006", "VN-007", "VN-008", "VN-009"], "nguon": "https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Luat-Bao-ve-du-lieu-ca-nhan-2025-so-91-2025-QH15-625628.aspx"},
+    {"ngay": "2026-01-31", "nen_tang": "apple", "tieu_de": "Phải trả lời bộ câu hỏi xếp hạng độ tuổi mới trong App Store Connect", "quy_tac": ["APL-026"], "nguon": "https://developer.apple.com/news/upcoming-requirements/"},
+    {"ngay": "2026-03-01", "nen_tang": "vietnam", "tieu_de": "Luật Trí tuệ nhân tạo 134/2025/QH15 có hiệu lực: minh bạch và gắn nhãn nội dung AI", "quy_tac": ["VN-012"], "nguon": "https://thuvienphapluat.vn/van-ban/EN/Cong-nghe-thong-tin/Law-134-2025-QH15-Artificial-Intelligence/689735/tieng-anh.aspx"},
+    {"ngay": "2026-04-28", "nen_tang": "apple", "tieu_de": "Bản tải lên phải build bằng Xcode 26 và SDK iOS 26 trở lên", "quy_tac": ["APL-001"], "nguon": "https://developer.apple.com/news/upcoming-requirements/"},
+    {"ngay": "2026-06-18", "nen_tang": "apple", "tieu_de": "Apple cập nhật xếp hạng độ tuổi cho thị trường Việt Nam", "quy_tac": ["VN-016"], "nguon": "https://developer.apple.com/news/"},
+    {"ngay": "2026-07-01", "nen_tang": "vietnam", "tieu_de": "Luật An ninh mạng 116/2025/QH15 có hiệu lực", "quy_tac": ["VN-010", "VN-014"], "nguon": "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-An-ninh-mang-2025-so-116-2025-QH15-666020.aspx"},
+    {"ngay": "2026-07-01", "nen_tang": "vietnam", "tieu_de": "Luật Thương mại điện tử 122/2025/QH15 và Nghị định 248/2026/NĐ-CP có hiệu lực", "quy_tac": ["VN-011"], "nguon": "https://thuvienphapluat.vn/van-ban/Thuong-mai/Luat-Thuong-mai-dien-tu-2025-so-122-2025-QH15-662035.aspx"},
+    {"ngay": "2026-07-01", "nen_tang": "vietnam", "tieu_de": "Nghị định 174/2026/NĐ-CP về xử phạt trong viễn thông, công nghệ thông tin có hiệu lực", "quy_tac": ["VN-002"], "nguon": "https://luatvietnam.vn/bai-viet-lien-quan/147-2024-nd-cp-372523.html"},
+    {"ngay": "2026-08-19", "nen_tang": "vietnam", "tieu_de": "Nghị định 330/2026/NĐ-CP về xử phạt an ninh mạng và bảo vệ dữ liệu cá nhân có hiệu lực", "quy_tac": ["VN-004", "VN-007"], "nguon": "https://luatvietnam.vn/bai-viet-lien-quan/luat-91-2025-qh15-405135.html"},
+    {"ngay": "2026-08-26", "nen_tang": "google", "tieu_de": "Chính sách an toàn trẻ em và Families mở rộng tới app chat ẩn danh, chat ngẫu nhiên", "quy_tac": ["GGL-018"], "nguon": "https://developer.android.com/distribute/play-policies"},
+    {"ngay": "2026-08-31", "nen_tang": "google", "tieu_de": "App mới và bản cập nhật phải nhắm tới Android 16 (API 36)", "quy_tac": ["GGL-001"], "nguon": "https://support.google.com/googleplay/android-developer/answer/11926878"},
+    {"ngay": "2026-08-31", "nen_tang": "google", "tieu_de": "App mới và bản cập nhật phải dùng Play Billing Library 8 trở lên", "quy_tac": ["GGL-002"], "nguon": "https://developer.android.com/google/play/billing/deprecation-faq"},
+    {"ngay": "2026-09-30", "nen_tang": "google", "tieu_de": "Xác minh nhà phát triển Android bắt đầu áp dụng tại Brazil, Indonesia, Singapore, Thái Lan", "quy_tac": ["GGL-021"], "nguon": "https://developer.android.com/distribute/play-policies"},
+    {"ngay": "2026-10-28", "nen_tang": "google", "tieu_de": "Chính sách quyền danh bạ (Contact Picker) và nút vị trí có hiệu lực", "quy_tac": ["GGL-008"], "nguon": "https://support.google.com/googleplay/android-developer/answer/16909972"},
+    {"ngay": "2026-11-01", "nen_tang": "google", "tieu_de": "Hết hạn gia hạn cho API 36 và Play Billing Library 8", "quy_tac": ["GGL-001", "GGL-002"], "nguon": "https://support.google.com/googleplay/android-developer/answer/11926878"},
+    {"ngay": "2026-11-16", "nen_tang": "apple", "tieu_de": "App Store Connect thêm các mục mô tả nội dung mới cho xếp hạng độ tuổi", "quy_tac": ["APL-026"], "nguon": "https://developer.apple.com/news/"},
+    {"ngay": "2027-01-12", "nen_tang": "apple", "tieu_de": "Hạn chót để mọi app hoàn tất khai báo mô tả nội dung mới cho xếp hạng độ tuổi", "quy_tac": ["APL-026"], "nguon": "https://developer.apple.com/news/"},
+    {"ngay": "2027-01-27", "nen_tang": "google", "tieu_de": "Xác minh tài khoản qua cuộc gọi không còn là lý do hợp lệ cho READ_CALL_LOG", "quy_tac": ["GGL-004"], "nguon": "https://developer.android.com/distribute/play-policies"},
+    {"ngay": "2027-08-31", "nen_tang": "google", "tieu_de": "Play Billing Library 8 hết hạn, cần phiên bản 9 trở lên", "quy_tac": ["GGL-002"], "nguon": "https://developer.android.com/google/play/billing/deprecation-faq"}
+  ]
+}
