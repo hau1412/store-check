@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Cài store-check và skill cho Claude Code.
+# Cài store-check và các skill cho Claude Code theo cách thủ công (không qua plugin).
+# Cách khuyên dùng là cài plugin: /plugin marketplace add hau1412/store-check
 #   scripts/install.sh              cài gói + chép skill
 #   scripts/install.sh --hook       thêm cả hook chặn lệnh gửi duyệt vào ~/.claude/settings.json
 #   scripts/install.sh --dry-run    chỉ in ra việc sẽ làm
@@ -8,7 +9,9 @@ set -euo pipefail
 
 GOC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 THU_MUC_CLAUDE="${CLAUDE_HOME:-$HOME/.claude}"
-DICH="$THU_MUC_CLAUDE/skills/store-check"
+THU_MUC_SKILL="$THU_MUC_CLAUDE/skills"
+DICH="$THU_MUC_SKILL/store-check"
+CAC_SKILL="store-check tu-kiem-tra bi-tu-choi"
 CAI_DAT="$THU_MUC_CLAUDE/settings.json"
 LENH_HOOK="python3 $DICH/pre_submit_hook.py"
 THU=0; HOOK=0; GO=0
@@ -18,7 +21,7 @@ for doi_so in "$@"; do
     --dry-run) THU=1 ;;
     --hook) HOOK=1 ;;
     --uninstall) GO=1 ;;
-    -h|--help) sed -n '2,6p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,7p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Không hiểu tham số: $doi_so" >&2; exit 1 ;;
   esac
 done
@@ -49,16 +52,20 @@ PY
 
 if [ "$GO" = 1 ]; then
   [ -f "$CAI_DAT" ] && sua_cai_dat go
-  chay rm -rf "$DICH"
+  for ten in $CAC_SKILL; do chay rm -rf "$THU_MUC_SKILL/$ten"; done
   echo "Đã gỡ skill và hook. Gỡ gói Python bằng: pip uninstall store-check"
   exit 0
 fi
 
 command -v python3 >/dev/null || { echo "Cần Python 3.9 trở lên." >&2; exit 1; }
 chay python3 -m pip install --quiet -e "$GOC"
-chay mkdir -p "$DICH"
-chay cp "$GOC/skill/SKILL.md" "$GOC/hooks/pre_submit_hook.py" "$DICH/"
-echo "Đã chép skill vào $DICH"
+for ten in $CAC_SKILL; do
+  chay rm -rf "$THU_MUC_SKILL/$ten"
+  chay mkdir -p "$THU_MUC_SKILL"
+  chay cp -R "$GOC/skills/$ten" "$THU_MUC_SKILL/$ten"
+done
+chay cp "$GOC/hooks/pre_submit_hook.py" "$DICH/"
+echo "Đã chép các skill ($CAC_SKILL) vào $THU_MUC_SKILL"
 
 if [ "$HOOK" = 1 ]; then
   sua_cai_dat them

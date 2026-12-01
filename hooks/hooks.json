@@ -1,0 +1,17 @@
+{
+  "description": "Chặn lệnh gửi duyệt (fastlane deliver, eas submit, xcrun altool, gradlew publish...) khi store-check báo BỊ CHẶN. Đặt STORE_CHECK_SKIP=1 để tạm tắt.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/pre_submit_hook.py\"",
+            "timeout": 150
+          }
+        ]
+      }
+    ]
+  }
+}

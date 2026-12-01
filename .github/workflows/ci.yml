@@ -5,8 +5,10 @@ on:
   pull_request:
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Cố định 24.04: ubuntu-latest (26.04) không còn bản dựng Python 3.9, phiên bản tối thiểu dự án hỗ trợ
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.9", "3.12"]
     steps:
@@ -17,3 +19,9 @@ jobs:
       - run: pip install -e .
       - run: python -m unittest discover -s tests
       - run: python scripts/gen_docs.py --check
+      - run: python scripts/build_skills.py
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.12'
+        with:
+          name: skills-claude-ai
+          path: dist/skills/*.zip
