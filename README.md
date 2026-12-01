@@ -27,7 +27,8 @@ PHẢI SỬA TRƯỚC KHI GỬI DUYỆT (2)
 | Bộ quy tắc | `store_check/data/rules.json` | 75 quy tắc: 29 Apple, 22 Google Play, 8 chung, 16 Việt Nam |
 | Hạn chót | `store_check/data/deadlines.json` | Các mốc chính sách của Apple, Google và luật Việt Nam |
 | Tài liệu | `docs/` | Danh mục quy tắc, checklist, quy định Việt Nam, cách kháng nghị, ghi chú theo framework |
-| Skill cho AI agent | `skill/`, `hooks/` | Để Claude Code và các công cụ AI tự chạy kiểm tra trước lệnh submit |
+| Plugin Claude Code | `.claude-plugin/`, `skills/`, `hooks/` | 3 skill và một hook chặn lệnh submit khi còn lỗi chặn |
+| Skill cho claude.ai | `scripts/build_skills.py` | Đóng gói từng skill thành tệp zip để tải lên claude.ai hoặc Claude Desktop |
 | Theo dõi chính sách | `store-check monitor` | Báo khi trang chính sách chính thức thay đổi |
 
 Trong 75 quy tắc, 58 quy tắc máy tự kiểm và 17 quy tắc bạn phải tự xác nhận (ví dụ: tài khoản thử cho người duyệt, ảnh chụp màn hình, biểu mẫu Data safety).
@@ -59,6 +60,7 @@ store-check scan . --strict             # có cảnh báo cũng coi là không �
 
 store-check rules                       # liệt kê quy tắc
 store-check rules --id VN-001           # xem chi tiết một quy tắc
+store-check rules --tim "5.1.1"         # tìm theo mã hướng dẫn trong thư từ chối hoặc từ khóa
 store-check deadlines                   # các hạn chót sắp tới
 store-check deadlines --all             # cả các mốc đang có hiệu lực
 store-check monitor                     # trang chính sách nào đã thay đổi
@@ -105,12 +107,39 @@ Công cụ nhận ra dự án iOS gốc, Android gốc, Flutter, React Native, E
 | `bo_qua` | Mã quy tắc kèm lý do. Quy tắc bị bỏ qua vẫn hiện trong báo cáo cùng lý do |
 | `nguon_theo_doi` | Thêm trang để lệnh `monitor` theo dõi |
 
-## Dùng với AI agent
+## Dùng với Claude
 
-Thư mục `skill/` chứa một skill hướng dẫn agent chạy store-check và giải thích kết quả. Thư mục `hooks/` chứa một hook chặn các lệnh submit (`fastlane deliver`, `eas submit`, `xcrun altool`, `gradlew publish...`) khi kết quả là BỊ CHẶN.
+store-check có sẵn bộ 3 skill. Bạn chỉ cần nói chuyện với Claude bằng tiếng Việt, ví dụ "kiểm tra app này trước khi gửi duyệt", "app tôi cần chuẩn bị gì để lên store", hay dán thư từ chối của Apple vào.
+
+| Skill | Dành cho | Làm gì |
+|---|---|---|
+| `store-check` | Có mã nguồn (thư mục hoặc tệp zip) | Quét app, báo lỗi chặn kèm tệp và dòng, đề nghị sửa rồi quét lại |
+| `tu-kiem-tra` | Không có hoặc không đọc được mã nguồn | Hỏi vài câu về app rồi lập checklist: việc tự làm, câu cần hỏi người làm app, lưu ý pháp luật Việt Nam |
+| `bi-tu-choi` | App vừa bị từ chối | Tra mã hướng dẫn trong thư từ chối, chỉ cách sửa, soạn thư trả lời bằng tiếng Anh |
+
+### Claude Code: cài plugin
+
+Gõ trong Claude Code:
+
+```
+/plugin marketplace add hau1412/store-check
+/plugin install store-check@store-check
+```
+
+Plugin mang theo mã nguồn store-check nên không cần `pip install`, chỉ cần Python 3.9 trở lên. Plugin cũng bật một hook: khi Claude định chạy lệnh gửi duyệt (`fastlane deliver`, `eas submit`, `xcrun altool`, `gradlew publish...`) mà kết quả quét là BỊ CHẶN, lệnh sẽ bị chặn lại kèm danh sách lỗi. Đặt biến môi trường `STORE_CHECK_SKIP=1` nếu muốn gửi bất chấp.
+
+### claude.ai và Claude Desktop: tải skill lên
+
+1. Tải các tệp `store-check.zip`, `tu-kiem-tra.zip`, `bi-tu-choi.zip` ở trang [Releases](https://github.com/hau1412/store-check/releases), hoặc tự đóng gói bằng `python3 scripts/build_skills.py` (ghi vào `dist/skills/`).
+2. Trong claude.ai, mở **Settings > Capabilities**, bật chạy mã (code execution), rồi tải từng tệp zip lên ở mục **Skills**.
+3. Mở cuộc trò chuyện mới. Muốn quét mã nguồn thì nén thư mục app thành zip và gửi kèm.
+
+Bản này không có hook, và mục phiên bản Xcode (`APL-001`) sẽ thành mục tự xác nhận vì không có Xcode để kiểm.
+
+### Cài thủ công (không qua plugin)
 
 ```bash
-scripts/install.sh              # cài gói và chép skill vào ~/.claude/skills/store-check
+scripts/install.sh              # cài gói và chép 3 skill vào ~/.claude/skills/
 scripts/install.sh --hook       # thêm hook vào ~/.claude/settings.json (có sao lưu)
 scripts/install.sh --dry-run    # chỉ in ra những gì sẽ làm
 scripts/install.sh --uninstall  # gỡ skill và hook

@@ -23,6 +23,14 @@ Tệp này dành cho các công cụ AI lập trình làm việc trong repo stor
 - Không thêm thư viện phụ thuộc; chỉ dùng thư viện chuẩn của Python.
 - Sau khi sửa `store_check/data/rules.json`, chạy `python3 scripts/gen_docs.py` và `python3 -m unittest discover -s tests`.
 
+### Plugin và skill
+
+- Thư mục gốc repo cũng là thư mục gốc plugin Claude Code: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `skills/<tên>/SKILL.md`, `hooks/hooks.json`.
+- Mỗi skill gọi CLI qua `scripts/chay.py` trong thư mục skill của nó. Các bản `chay.py` phải giống hệt nhau; sửa một bản thì chép sang các skill còn lại.
+- Skill phải tự đủ để còn chạy được khi đóng gói zip cho claude.ai: không tham chiếu tệp ngoài thư mục skill, trừ gói `store_check` (do `scripts/build_skills.py` chép vào zip).
+- Khi đổi phiên bản, sửa đồng thời `VERSION`, `store_check/__init__.py`, `.claude-plugin/plugin.json` và thêm mục vào `CHANGELOG.md`.
+- Nội dung kháng nghị trong `skills/bi-tu-choi/SKILL.md` tóm tắt từ `docs/khang-nghi.md`; sửa tệp này thì xem lại tệp kia.
+
 ### Cấu trúc một quy tắc
 
 ```json

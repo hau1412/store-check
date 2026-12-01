@@ -136,6 +136,10 @@ def lenh_scan(a: argparse.Namespace) -> int:
 
 def lenh_rules(a: argparse.Namespace) -> int:
     quy_tac = [q for q in nap_quy_tac() if not a.nen_tang or q["nen_tang"] == a.nen_tang]
+    if a.tim:
+        # tìm theo mã hướng dẫn trong thư từ chối ("5.1.1", "ITMS-91053") hoặc từ khóa
+        tu = a.tim.lower()
+        quy_tac = [q for q in quy_tac if any(tu in q[k].lower() for k in ("id", "nhom", "tieu_de", "mo_ta", "can_cu"))]
     if a.id:
         quy_tac = [q for q in quy_tac if q["id"].lower() == a.id.lower()]
         if not quy_tac:
@@ -225,6 +229,7 @@ def tao_parser() -> argparse.ArgumentParser:
     r = con.add_parser("rules", help="Liệt kê các quy tắc")
     r.add_argument("--nen-tang", choices=["apple", "google", "vietnam", "chung"])
     r.add_argument("--id", help="Xem chi tiết một quy tắc")
+    r.add_argument("--tim", metavar="TỪ", help="Lọc theo mã hướng dẫn hoặc từ khóa, ví dụ \"5.1.1\", \"ITMS-91053\", \"xóa tài khoản\"")
     r.add_argument("--json", action="store_true")
     r.set_defaults(ham=lenh_rules)
 

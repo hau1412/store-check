@@ -1,0 +1,23 @@
+{
+  "name": "store-check",
+  "description": "Kiểm tra app trước khi gửi App Store và Google Play, kết quả bằng tiếng Việt.",
+  "owner": {
+    "name": "hau1412",
+    "url": "https://github.com/hau1412"
+  },
+  "plugins": [
+    {
+      "name": "store-check",
+      "description": "Kiểm tra app iOS và Android trước khi gửi App Store và Google Play, kèm quy định tại Việt Nam.",
+      "category": "development",
+      "tags": [
+        "app-store",
+        "google-play",
+        "vietnam",
+        "ios",
+        "android"
+      ],
+      "source": "./"
+    }
+  ]
+}

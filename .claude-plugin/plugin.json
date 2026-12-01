@@ -1,0 +1,13 @@
+{
+  "name": "store-check",
+  "description": "Kiểm tra app iOS và Android trước khi gửi lên App Store và Google Play, kèm quy định tại Việt Nam. Quét mã nguồn, tự kiểm theo checklist khi không có mã nguồn, xử lý khi bị từ chối, và chặn lệnh gửi duyệt khi còn lỗi chặn.",
+  "version": "1.1.0",
+  "author": {
+    "name": "hau1412",
+    "url": "https://github.com/hau1412"
+  },
+  "homepage": "https://github.com/hau1412/store-check",
+  "repository": "https://github.com/hau1412/store-check",
+  "license": "MIT",
+  "keywords": ["app-store", "google-play", "review", "compliance", "vietnam", "ios", "android"]
+}
