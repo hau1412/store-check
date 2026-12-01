@@ -8,6 +8,7 @@
 - Lệnh `rules --tim` tìm quy tắc theo mã hướng dẫn ("5.1.1", "ITMS-91053") hoặc từ khóa.
 - Sửa hook chặn lệnh gửi duyệt: tự tìm gói store_check nằm cạnh nó, và cảnh báo thay vì im lặng cho qua khi không chạy được.
 - Thư mục `skill/` đổi thành `skills/store-check/`.
+- Icon plugin `.claude-plugin/icon.png`, vẽ lại được bằng `python3 scripts/gen_icon.py`.
 
 ## 1.0.0 (30/11/2026)
 

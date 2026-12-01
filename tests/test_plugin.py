@@ -4,6 +4,7 @@ import io
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -35,6 +36,15 @@ class PluginTest(unittest.TestCase):
         self.assertEqual((GOC / "VERSION").read_text(encoding="utf-8").strip(), __version__)
         self.assertEqual([p["name"] for p in cho["plugins"]], ["store-check"])
         self.assertEqual(cho["plugins"][0]["source"], "./")
+
+    def test_icon_vuong_dung_kich_thuoc(self):
+        tep = GOC / ".claude-plugin/icon.png"
+        du_lieu = tep.read_bytes()
+        self.assertEqual(du_lieu[:8], b"\x89PNG\r\n\x1a\n")
+        rong, cao = struct.unpack(">II", du_lieu[16:24])
+        self.assertEqual(rong, cao)
+        self.assertTrue(512 <= rong <= 2048, rong)
+        self.assertLess(len(du_lieu), 2 * 1024 * 1024)
 
     def test_hooks_json_tro_toi_tep_co_that(self):
         hooks = json.loads((GOC / "hooks/hooks.json").read_text(encoding="utf-8"))
