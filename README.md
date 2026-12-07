@@ -172,6 +172,23 @@ scripts/install.sh --uninstall  # gỡ skill và hook
 
 Với công cụ khác (Cursor, Codex CLI, Gemini CLI...), trỏ agent tới [AGENTS.md](AGENTS.md); tệp đó mô tả cách gọi lệnh và đọc JSON.
 
+## Plugin chạy gì và dữ liệu đi đâu
+
+store-check chạy hoàn toàn trên máy của bạn, hoặc trong môi trường chạy mã của claude.ai khi dùng ở đó. Công cụ không gửi mã nguồn, kết quả quét hay bất kỳ dữ liệu nào của bạn ra ngoài, và không có đo lường hay thống kê sử dụng.
+
+| Thành phần | Chạy khi nào | Làm gì |
+|---|---|---|
+| Lệnh `scan` (skill `store-check` gọi tới) | Khi bạn hoặc Claude yêu cầu quét | Chỉ đọc các tệp trong thư mục app, bỏ qua `node_modules`, `Pods`, `build`... và tệp lớn hơn 1,5 MB. Không sửa tệp nào. Chỉ ghi tệp khi bạn dùng `--markdown`. |
+| Kiểm tra phiên bản Xcode (`APL-001`) | Trong lúc quét, nếu máy có Xcode | Chạy `xcodebuild -version` để đọc số phiên bản. |
+| Lệnh `rules`, `deadlines` (skill `tu-kiem-tra`, `bi-tu-choi` gọi tới) | Khi tra quy tắc hoặc hạn chót | Chỉ đọc dữ liệu có sẵn trong gói (`store_check/data/`). |
+| Hook chặn lệnh gửi duyệt (`hooks/pre_submit_hook.py`) | Mỗi khi Claude định chạy một lệnh Bash | Đọc nội dung lệnh. Nếu đó là lệnh gửi duyệt (`fastlane deliver`, `eas submit`, `xcrun altool`, `gradlew publish...`), hook quét thư mục hiện tại và chặn lệnh khi kết quả là BỊ CHẶN. Các lệnh khác được cho qua ngay. Đặt `STORE_CHECK_SKIP=1` để tắt. |
+| Lệnh `monitor` | **Chỉ** khi bạn tự chạy `store-check monitor`; không skill nào gọi lệnh này | Tải các trang chính sách công khai liệt kê trong `store_check/data/sources.json` (và trong `nguon_theo_doi` nếu bạn khai báo), rồi lưu mã băm vào `.store-check/monitor-state.json`. Đây là phần duy nhất truy cập mạng. |
+| `scripts/install.sh --hook` | Chỉ khi bạn tự chạy | Thêm hook vào `~/.claude/settings.json`, có sao lưu bản cũ. Cài qua plugin thì không cần bước này. |
+
+Các workflow trong `.github/workflows/` chỉ chạy trên repo GitHub của dự án, không chạy trên máy người dùng.
+
+**In English:** store-check runs entirely on your machine (or in claude.ai's code execution sandbox). It never uploads your source code, scan results or any other data, and has no telemetry. The `scan` command only reads files in the app folder and may run `xcodebuild -version`. The PreToolUse hook inspects each Bash command Claude is about to run, and only when it is an app store submission command does it scan the current folder and block the command if blocking issues are found (set `STORE_CHECK_SKIP=1` to bypass). The only network access is the `monitor` command, which runs only when you invoke it yourself and fetches the public policy pages listed in `store_check/data/sources.json`.
+
 ## Dùng trong CI
 
 ```yaml
