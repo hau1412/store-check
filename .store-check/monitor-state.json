@@ -1,0 +1,62 @@
+{
+  "apple-upcoming": {
+    "ma": "c500a134c7ec222b7dd70b2a16fdc1ff8e59c31b52e89e614c520afd7ed63406",
+    "ngay": "2026-12-07",
+    "do_dai": 14118
+  },
+  "apple-guidelines": {
+    "ma": "3190ed5c810a83110110d1e542c01ea1436cb63c10d22df4c1025af9e66045b4",
+    "ngay": "2026-12-07",
+    "do_dai": 96820
+  },
+  "apple-news": {
+    "ma": "33fc68de3718db6a992e55e06423956ac0a1803797795e8cd602b7d6dbf8209a",
+    "ngay": "2026-12-07",
+    "do_dai": 4259
+  },
+  "apple-vn-game": {
+    "ma": "155a751a8ab1fc06d0ad3f479ec091f6dd561e7af49340b0d9ee4ef741c40823",
+    "ngay": "2026-12-07",
+    "do_dai": 3801
+  },
+  "google-policy-timeline": {
+    "ma": "e50b27506d357ccce8ea5924328e8b2d43dec66122c03218f7028508abdb4e55",
+    "ngay": "2026-12-07",
+    "do_dai": 16020
+  },
+  "google-target-api": {
+    "ma": "260b8118f9c93c9d9f13bd3fd7e0895ed8d1106d456737dd00403b3a092fade4",
+    "ngay": "2026-12-07",
+    "do_dai": 18419
+  },
+  "google-billing": {
+    "ma": "5b93fe3d3862620ceefa9614487c8c541cfa59b444c8ea684b234442cef788c3",
+    "ngay": "2026-12-07",
+    "do_dai": 16139
+  },
+  "google-permissions": {
+    "ma": "71ee34556e1e3660599854f449cf7b31b2ba4d131807d3b3d528e4e17a77f289",
+    "ngay": "2026-12-07",
+    "do_dai": 62681
+  },
+  "vn-nd147": {
+    "ma": "592d6df42acca1ab0251b76a36b3c1e105961ac11a6821c3964063b30d8ec26b",
+    "ngay": "2026-12-07",
+    "do_dai": 10140
+  },
+  "vn-pdpl": {
+    "ma": "d4a2ea0676d91a10d813240da9d40c18137401ee89b61b5adb5a52b737912d35",
+    "ngay": "2026-12-07",
+    "do_dai": 10829
+  },
+  "vn-anm": {
+    "ma": "d7348cca98fa93d1c47aa2d21e27d3e332985e017b3debec0357560cc26c5673",
+    "ngay": "2026-12-07",
+    "do_dai": 10828
+  },
+  "vn-tmdt": {
+    "ma": "aba2f1b4c4b53e51d96b0f5ae9a0c3cebb06e05693e01c75dd24f4412924eef7",
+    "ngay": "2026-12-07",
+    "do_dai": 11596
+  }
+}
